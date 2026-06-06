@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Регламент работы с CRM — 11 этапов сделки</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#211c16;
+    --ink-soft:#4a443b;
+    --muted:#7c7367;
+    --paper:#f4efe6;
+    --card:#fffdf9;
+    --line:rgba(33,28,22,.10);
+    --line-soft:rgba(33,28,22,.06);
+
+    --p1:#3a5a78;  --p1-tint:#eaf0f6;
+    --p2:#a8761f;  --p2-tint:#f7efdd;
+    --p3:#1f7a66;  --p3-tint:#e3f1ec;
+    --p4:#b14a30;  --p4-tint:#f8e8e2;
+
+    --maxw:1040px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(168,118,31,.10), transparent 60%),
+      radial-gradient(900px 500px at -10% 5%, rgba(58,90,120,.08), transparent 55%),
+      linear-gradient(180deg,#f7f3ec 0%, var(--paper) 30%);
+    color:var(--ink);
+    font-family:"Manrope",system-ui,sans-serif;
+    line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* subtle grain */
+  body::before{
+    content:"";
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    opacity:.04; mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .wrap{position:relative; z-index:1; max-width:var(--maxw); margin:0 auto; padding:56px 28px 80px;}
+
+  /* ---------- HERO ---------- */
+  .eyebrow{
+    font-family:"Unbounded",sans-serif; font-weight:600; font-size:12px;
+    letter-spacing:.28em; text-transform:uppercase; color:var(--muted);
+    display:flex; align-items:center; gap:12px;
+  }
+  .eyebrow::after{content:""; height:1px; flex:1; background:var(--line);}
+  h1{
+    font-family:"Unbounded",sans-serif; font-weight:800;
+    font-size:clamp(38px,7vw,72px); line-height:.98; letter-spacing:-.02em;
+    margin:18px 0 0;
+  }
+  h1 .accent{color:var(--p2);}
+  .lede{
+    font-size:clamp(16px,2.2vw,20px); color:var(--ink-soft);
+    max-width:620px; margin:18px 0 0; font-weight:500;
+  }
+  .quote-tag{color:var(--p4); font-weight:700;}
+
+  .law{
+    margin-top:30px; padding:18px 22px; border-radius:14px;
+    background:var(--card); border:1px solid var(--line);
+    display:flex; gap:16px; align-items:flex-start;
+    box-shadow:0 1px 0 rgba(255,255,255,.6) inset;
+  }
+  .law .mark{
+    font-family:"Unbounded",sans-serif; font-weight:800; font-size:22px;
+    color:var(--p2); line-height:1; flex-shrink:0; padding-top:2px;
+  }
+  .law b{font-weight:800;}
+
+  /* ---------- SECTION TITLES ---------- */
+  .sec-label{
+    font-family:"Unbounded",sans-serif; font-weight:700; font-size:13px;
+    letter-spacing:.2em; text-transform:uppercase; color:var(--muted);
+    margin:64px 0 20px; display:flex; align-items:center; gap:14px;
+  }
+  .sec-label::before{content:""; width:26px; height:3px; background:var(--ink); border-radius:2px;}
+
+  /* ---------- GOLDEN RULES ---------- */
+  .rules{
+    background:var(--ink); color:#f3ede2; border-radius:22px;
+    padding:34px 34px 30px; position:relative; overflow:hidden;
+    box-shadow:0 24px 60px -28px rgba(33,28,22,.6);
+  }
+  .rules::after{
+    content:""; position:absolute; right:-60px; top:-60px; width:240px; height:240px;
+    background:radial-gradient(circle, rgba(168,118,31,.35), transparent 70%);
+  }
+  .rules h2{
+    font-family:"Unbounded",sans-serif; font-weight:700; font-size:22px;
+    margin:0 0 6px; letter-spacing:-.01em;
+  }
+  .rules .sub{color:rgba(243,237,226,.6); font-size:14px; margin:0 0 22px;}
+  .rule{display:flex; gap:18px; padding:15px 0; border-top:1px solid rgba(243,237,226,.12);}
+  .rule:first-of-type{border-top:none;}
+  .rule .num{
+    font-family:"Unbounded",sans-serif; font-weight:800; font-size:18px;
+    color:var(--p2); flex-shrink:0; width:26px;
+  }
+  .rule p{margin:0; font-size:15.5px; color:#efe8db;}
+  .rule p b{color:#fff; font-weight:700;}
+
+  /* ---------- PIPELINE MAP ---------- */
+  .map{display:grid; grid-template-columns:repeat(4,1fr); gap:14px;}
+  .phase-col{
+    background:var(--card); border:1px solid var(--line); border-radius:18px;
+    padding:16px 14px 14px; position:relative;
+  }
+  .phase-col .head{
+    display:flex; align-items:center; gap:8px; margin-bottom:14px;
+  }
+  .dot{width:11px; height:11px; border-radius:50%; flex-shrink:0;}
+  .phase-col .pname{
+    font-family:"Unbounded",sans-serif; font-weight:700; font-size:12.5px;
+    letter-spacing:.04em; text-transform:uppercase;
+  }
+  .chip{
+    display:flex; align-items:center; gap:10px; padding:9px 10px; border-radius:11px;
+    background:var(--paper); margin-bottom:7px; font-size:13.5px; font-weight:600;
+    color:var(--ink-soft); line-height:1.25;
+  }
+  .chip .n{
+    font-family:"Unbounded",sans-serif; font-weight:700; font-size:12px; color:#fff;
+    width:22px; height:22px; border-radius:6px; display:grid; place-items:center; flex-shrink:0;
+  }
+  .chip.loop{background:transparent; border:1.5px dashed var(--line); }
+  .chip.loop .tag{margin-left:auto; font-size:10px; font-weight:700; color:var(--muted); letter-spacing:.05em;}
+
+  .p1 .dot,.p1 .n{background:var(--p1);} .p2 .dot,.p2 .n{background:var(--p2);}
+  .p3 .dot,.p3 .n{background:var(--p3);} .p4 .dot,.p4 .n{background:var(--p4);}
+  .p1 .pname{color:var(--p1);} .p2 .pname{color:var(--p2);}
+  .p3 .pname{color:var(--p3);} .p4 .pname{color:var(--p4);}
+
+  /* ---------- STAGE CARDS ---------- */
+  .phase-band{
+    display:flex; align-items:baseline; gap:14px; margin:54px 0 18px;
+  }
+  .phase-band .big{
+    font-family:"Unbounded",sans-serif; font-weight:800; font-size:15px;
+    letter-spacing:.14em; text-transform:uppercase;
+  }
+  .phase-band .ln{flex:1; height:2px; border-radius:2px;}
+  .b1 .big{color:var(--p1);} .b1 .ln{background:linear-gradient(90deg,var(--p1),transparent);}
+  .b2 .big{color:var(--p2);} .b2 .ln{background:linear-gradient(90deg,var(--p2),transparent);}
+  .b3 .big{color:var(--p3);} .b3 .ln{background:linear-gradient(90deg,var(--p3),transparent);}
+  .b4 .big{color:var(--p4);} .b4 .ln{background:linear-gradient(90deg,var(--p4),transparent);}
+
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:18px;
+    padding:24px 26px; margin-bottom:14px; position:relative;
+    border-left-width:5px; box-shadow:0 10px 30px -24px rgba(33,28,22,.5);
+  }
+  .c1{border-left-color:var(--p1);} .c2{border-left-color:var(--p2);}
+  .c3{border-left-color:var(--p3);} .c4{border-left-color:var(--p4);}
+
+  .card-top{display:flex; align-items:center; gap:14px; margin-bottom:16px;}
+  .badge{
+    font-family:"Unbounded",sans-serif; font-weight:800; font-size:18px; color:#fff;
+    width:42px; height:42px; border-radius:12px; display:grid; place-items:center; flex-shrink:0;
+  }
+  .c1 .badge{background:var(--p1);} .c2 .badge{background:var(--p2);}
+  .c3 .badge{background:var(--p3);} .c4 .badge{background:var(--p4);}
+  .card-top h3{
+    font-family:"Unbounded",sans-serif; font-weight:700; font-size:21px;
+    margin:0; letter-spacing:-.01em; line-height:1.1;
+  }
+  .loop-pill{
+    margin-left:auto; font-size:11px; font-weight:700; letter-spacing:.05em;
+    padding:5px 10px; border-radius:999px; color:var(--muted);
+    border:1.5px dashed var(--line); white-space:nowrap;
+  }
+
+  .row{display:flex; gap:14px; padding:9px 0;}
+  .row + .row{border-top:1px solid var(--line-soft);}
+  .row .k{
+    font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--muted); width:118px; flex-shrink:0; padding-top:3px;
+  }
+  .row .v{font-size:15.5px; color:var(--ink-soft); margin:0;}
+  .row .v b{color:var(--ink); font-weight:700;}
+  .row.goal .v b{color:var(--ink);}
+
+  .warn{
+    margin-top:14px; display:flex; gap:10px; align-items:flex-start;
+    background:#fcefdc; border:1px solid #f0d9ab; border-radius:12px;
+    padding:11px 14px; font-size:14px; color:#7a5410; font-weight:600;
+  }
+  .warn .i{flex-shrink:0; font-size:15px;}
+
+  .next{
+    margin-top:14px; display:inline-flex; gap:8px; align-items:center;
+    font-size:14px; font-weight:700; color:var(--ink);
+    background:var(--paper); border-radius:10px; padding:9px 13px;
+  }
+  .next .arr{font-family:"Unbounded",sans-serif;}
+
+  /* ---------- FOOTER ---------- */
+  .foot{
+    margin-top:64px; padding-top:26px; border-top:1px solid var(--line);
+    color:var(--muted); font-size:14px; display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center;
+  }
+  .foot b{color:var(--ink); font-weight:700;}
+
+  @media (max-width:820px){
+    .map{grid-template-columns:repeat(2,1fr);}
+    .row{flex-direction:column; gap:4px;}
+    .row .k{width:auto; padding-top:0;}
+  }
+  @media (max-width:520px){
+    .map{grid-template-columns:1fr;}
+    .wrap{padding:40px 18px 60px;}
+  }
+
+  @media print{
+    body{background:#fff;}
+    body::before{display:none;}
+    .rules{box-shadow:none;}
+    .card,.phase-col,.rules{break-inside:avoid;}
+    .wrap{max-width:none; padding:0;}
+    .sec-label{margin-top:34px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="eyebrow">Регламент · Работа в CRM</div>
+  <h1>11 этапов <span class="accent">сделки</span></h1>
+  <p class="lede">Как вести клиента от заявки до оплаты. Это нужно знать <span class="quote-tag">как «Отче наш»</span> — по этому документу оценивается ваша работа.</p>
+
+  <div class="law">
+    <div class="mark">!</div>
+    <div><b>Главный закон.</b> Сделка всегда стоит в том этапе, который отражает реальность. Изменился статус клиента — сразу двигаешь сделку. Руководитель смотрит работу <b>по CRM</b>, а не по словам «я звонил».</div>
+  </div>
+
+  <!-- GOLDEN RULES -->
+  <div class="sec-label">5 правил, которые работают на каждом этапе</div>
+  <div class="rules">
+    <h2>Золотые правила</h2>
+    <p class="sub">Нарушил любое — клиент теряется, а в CRM это сразу видно.</p>
+
+    <div class="rule"><div class="num">1</div><p>Сделка стоит там, где клиент <b>находится на самом деле</b>. Поменялся статус — сразу переноси карточку.</p></div>
+    <div class="rule"><div class="num">2</div><p>У каждой активной сделки есть <b>задача</b>. Нет задачи — значит ты забыл про клиента.</p></div>
+    <div class="rule"><div class="num">3</div><p>Не пришёл или не успевает — <b>не оставляй в том же этапе</b>. Переноси в «Перезапись» или «Перезапись замер».</p></div>
+    <div class="rule"><div class="num">4</div><p>Визит и замер подтверждаешь <b>два раза</b>: вечером за день до и утром в день встречи.</p></div>
+    <div class="rule"><div class="num">5</div><p>«Записать», «договориться» — это <b>конкретная дата и время</b>. Не «позвал прийти», а клиент сказал, когда придёт.</p></div>
+  </div>
+
+  <!-- PIPELINE MAP -->
+  <div class="sec-label">Вся воронка на одном экране</div>
+  <div class="map">
+    <div class="phase-col p1">
+      <div class="head"><span class="dot"></span><span class="pname">1 · Контакт</span></div>
+      <div class="chip"><span class="n">1</span>Новая заявка</div>
+      <div class="chip"><span class="n">2</span>Перезвон</div>
+    </div>
+    <div class="phase-col p2">
+      <div class="head"><span class="dot"></span><span class="pname">2 · Шоурум</span></div>
+      <div class="chip"><span class="n">3</span>Записался в шоурум</div>
+      <div class="chip"><span class="n">4</span>Пришёл в шоурум</div>
+      <div class="chip loop"><span class="n">5</span>Перезапись<span class="tag">↻</span></div>
+    </div>
+    <div class="phase-col p3">
+      <div class="head"><span class="dot"></span><span class="pname">3 · Замер</span></div>
+      <div class="chip"><span class="n">6</span>Замер назначен</div>
+      <div class="chip"><span class="n">7</span>Замер проведён</div>
+      <div class="chip loop"><span class="n">8</span>Перезапись замер<span class="tag">↻</span></div>
+    </div>
+    <div class="phase-col p4">
+      <div class="head"><span class="dot"></span><span class="pname">4 · Сделка</span></div>
+      <div class="chip"><span class="n">9</span>КП отправлено</div>
+      <div class="chip"><span class="n">10</span>Счёт отправлен</div>
+      <div class="chip"><span class="n">11</span>Счёт оплачен</div>
+    </div>
+  </div>
+
+  <!-- ===================== PHASE 1 ===================== -->
+  <div class="phase-band b1"><span class="big">Фаза 1 — Контакт</span><span class="ln"></span></div>
+
+  <div class="card c1">
+    <div class="card-top"><span class="badge">1</span><h3>Новая заявка</h3></div>
+    <div class="row"><span class="k">Что значит</span><p class="v">Пришёл лид, ты его увидел и собираешься звонить. <b>Если сделка стоит тут — считается, что ты не звонил.</b></p></div>
+    <div class="row goal"><span class="k">Твоя цель</span><p class="v">Позвонить. Из <b>Алматы</b> → записать в шоурум. Из <b>другого города</b> → узнать потребность, взять размеры, подготовить КП.</p></div>
+    <div class="next"><span class="arr">→</span> Записал клиента — переноси в «Записался в шоурум»</div>
+    <div class="warn"><span class="i">⚠</span> Лид не должен застревать на этом этапе.</div>
+  </div>
+
+  <div class="card c1">
+    <div class="card-top"><span class="badge">2</span><h3>Перезвон</h3></div>
+    <div class="row"><span class="k">Что значит</span><p class="v">Позвонил — не взял трубку или сказал «сейчас неудобно, давайте позже».</p></div>
+    <div class="row goal"><span class="k">Твоя цель</span><p class="v"><b>Обязательно поставить задачу</b> — когда перезвонить.</p></div>
+    <div class="warn"><span class="i">⚠</span> Сделка без задачи здесь = забытый клиент.</div>
+  </div>
+
+  <!-- ===================== PHASE 2 ===================== -->
+  <div class="phase-band b2"><span class="big">Фаза 2 — Шоурум</span><span class="ln"></span></div>
+
+  <div class="card c2">
+    <div class="card-top"><span class="badge">3</span><h3>Записался в шоурум</h3></div>
+    <div class="row"><span class="k">Что значит</span><p class="v">По телефону или WhatsApp показал наличие, узнал потребность (<b>что хочет, когда нужно, для чего, бюджет, что ещё рассматривает</b>) и договорился о конкретной дате и времени. Не «позвал» — <b>договорился</b>.</p></div>
+    <div class="row goal"><span class="k">Твоя цель</span><p class="v">Позвонить и подтвердить визит. Подтверждаем <b>2 раза</b> — вечером за день до и утром в день визита.</p></div>
+    <div class="next"><span class="arr">→</span> Не успевает — перезаписать и перенести в «Перезапись»</div>
+  </div>
+
+  <div class="card c2">
+    <div class="card-top"><span class="badge">4</span><h3>Пришёл в шоурум</h3></div>
+    <div class="row"><span class="k">Что значит</span><p class="v">Клиент реально пришёл. У тебя <b>встреча</b>.</p></div>
+    <div class="row goal"><span class="k">Твоя цель</span><p class="v">Вживую уточнить, что хотел, напомнить о чём говорили, показать и презентовать. Продать <b>замер</b> (если нужен) или сам <b>материал</b> (если замер не нужен).</p></div>
+  </div>
+
+  <div class="card c2">
+    <div class="card-top"><span class="badge">5</span><h3>Перезапись</h3><span class="loop-pill">↻ возврат с шага 3</span></div>
+    <div class="row"><span class="k">Что значит</span><p class="v">Клиенты, которые в первый раз не пришли и которых ты перезаписал на другой день.</p></div>
+    <div class="row goal"><span class="k">Твоя цель</span><p class="v"><b>Подтвердить, что точно придут.</b></p></div>
+  </div>
+
+  <!-- ===================== PHASE 3 ===================== -->
+  <div class="phase-band b3"><span class="big">Фаза 3 — Замер</span><span class="ln"></span></div>
+
+  <div class="card c3">
+    <div class="card-top"><span class="badge">6</span><h3>Замер назначен</h3></div>
+    <div class="row"><span class="k">Что значит</span><p class="v">Были в шоуруме, согласились оплатить <b>10 000 ₸</b> за замер, выбрали дату и время.</p></div>
+    <div class="row goal"><span class="k">Твоя цель</span><p class="v">Напомнить о замере — <b>за день до и в день замера</b>.</p></div>
+  </div>
+
+  <div class="card c3">
+    <div class="card-top"><span class="badge">7</span><h3>Замер проведён</h3></div>
+    <div class="row"><span class="k">Что значит</span><p class="v">Замерщик приехал и замерил.</p></div>
+    <div class="row goal"><span class="k">Твоя цель</span><p class="v"><b>Забрать цифры у замерщика</b>, посчитать, сделать КП и отправить клиенту.</p></div>
+  </div>
+
+  <div class="card c3">
+    <div class="card-top"><span class="badge">8</span><h3>Перезапись замер</h3><span class="loop-pill">↻ возврат с шага 6</span></div>
+    <div class="row"><span class="k">Что значит</span><p class="v">То же, что с шоурумом, только с замером — не пришёл / перенесли на другой день.</p></div>
+    <div class="row goal"><span class="k">Твоя цель</span><p class="v"><b>Подтвердить, что точно придут на замер.</b></p></div>
+  </div>
+
+  <!-- ===================== PHASE 4 ===================== -->
+  <div class="phase-band b4"><span class="big">Фаза 4 — Сделка</span><span class="ln"></span></div>
+
+  <div class="card c4">
+    <div class="card-top"><span class="badge">9</span><h3>КП отправлено</h3></div>
+    <div class="row"><span class="k">Что значит</span><p class="v">Посчитал КП, отправил, сразу не продал — клиент ушёл подумать.</p></div>
+    <div class="row goal"><span class="k">Твоя цель</span><p class="v">Касаться как можно чаще. <b>Касание</b> = звонок или сообщение, где ты либо договариваешься о продаже, либо (если снова думает) договариваешься, когда позвонишь в следующий раз.</p></div>
+  </div>
+
+  <div class="card c4">
+    <div class="card-top"><span class="badge">10</span><h3>Счёт отправлен</h3></div>
+    <div class="row"><span class="k">Что значит</span><p class="v">Клиент сказал: «Да, покупаю, отправляйте счёт». Может висеть, если счёт выставлен, а <b>клиент потерялся</b>.</p></div>
+    <div class="row goal"><span class="k">Твоя цель</span><p class="v"><b>Сделать так, чтобы он оплатил.</b></p></div>
+  </div>
+
+  <div class="card c4">
+    <div class="card-top"><span class="badge">11</span><h3>Счёт оплачен</h3></div>
+    <div class="row"><span class="k">Что значит</span><p class="v">Клиент оплатил счёт.</p></div>
+    <div class="row goal"><span class="k">Твоя цель</span><p class="v">Согласовать <b>дату и время отгрузки</b>. Сообщить руководителям — они скажут, что дальше.</p></div>
+  </div>
+
+  <div class="foot">
+    <span><b>Распечатай и держи перед глазами.</b></span>
+    <span>Сделка без движения = потерянные деньги.</span>
+  </div>
+
+</div>
+</body>
+</html>

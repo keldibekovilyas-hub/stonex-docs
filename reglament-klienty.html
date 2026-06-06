@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stonex — сценарий продаж: от заявки до оплаты</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#26221d;
+    --ink-2:#3c352c;
+    --muted:#8a8073;
+    --paper:#f6f4ef;
+    --card:#ffffff;
+    --line:rgba(38,34,29,.11);
+    --line-soft:rgba(38,34,29,.06);
+    --gold:#bd962f;
+    --gold-deep:#977322;
+    --gold-soft:#f4ecd6;
+    --gold-grad:linear-gradient(135deg,#e9cf86 0%, #cba74e 46%, #a8802f 100%);
+    --wa:#1f7a48; --wa-bub:#e4f6d4;
+    --maxw:920px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; color:var(--ink); line-height:1.62; background:var(--paper);
+    font-family:"Manrope",system-ui,sans-serif; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 0 80px;}
+  .pad{padding-left:26px; padding-right:26px;}
+
+  /* ---------- HEADER / HERO ---------- */
+  .hero{
+    background:var(--ink); color:#f3efe7; padding:30px 26px 40px; position:relative; overflow:hidden;
+  }
+  .hero::after{
+    content:""; position:absolute; right:-40px; top:-60px; width:280px; height:280px; opacity:.9;
+    background:
+      conic-gradient(from 200deg at 60% 40%, transparent 0deg, rgba(201,167,78,.0) 0deg),
+      radial-gradient(closest-side, rgba(201,167,78,.18), transparent 70%);
+    pointer-events:none;
+  }
+  .facets{position:absolute; right:18px; top:18px; width:120px; height:120px; opacity:.5;}
+  .brand{display:flex; align-items:center; gap:12px; position:relative; z-index:2;}
+  .mark{width:34px; height:38px;}
+  .wm{font-family:"Onest",sans-serif; font-weight:800; font-size:26px; letter-spacing:-.01em; color:#f3efe7; line-height:1;}
+  .wm .x{color:var(--gold);}
+  .tagline{font-family:"Manrope",sans-serif; font-weight:600; font-size:8.5px; letter-spacing:.28em; color:var(--gold); text-transform:uppercase; margin-top:3px;}
+  .hero .eyebrow{
+    margin-top:34px; font-family:"Onest",sans-serif; font-weight:600; font-size:11.5px;
+    letter-spacing:.26em; text-transform:uppercase; color:var(--gold); position:relative; z-index:2;
+  }
+  .hero h1{
+    font-family:"Onest",sans-serif; font-weight:800; font-size:clamp(32px,6.2vw,56px);
+    line-height:1.0; letter-spacing:-.02em; margin:12px 0 0; position:relative; z-index:2;
+  }
+  .hero .sub{font-size:clamp(15px,2vw,18px); color:rgba(243,239,231,.74); max-width:600px; margin:14px 0 0; font-weight:500; position:relative; z-index:2;}
+  .goldrule{height:3px; width:100%; background:var(--gold-grad);}
+
+  .note-fill{
+    margin:22px 26px 0; font-size:13px; color:var(--muted);
+    background:var(--card); border:1px dashed var(--line); border-radius:12px; padding:12px 16px;
+  }
+  .note-fill code{background:var(--gold-soft); color:var(--gold-deep); padding:1px 6px; border-radius:5px; font-weight:700;}
+
+  /* ---------- SPEED ---------- */
+  .speed{
+    margin:26px 26px 0; background:var(--ink); color:#f3efe7; border-radius:20px;
+    padding:24px 26px; display:flex; gap:22px; align-items:center; position:relative; overflow:hidden;
+  }
+  .speed::after{content:""; position:absolute; right:-30px; bottom:-50px; width:180px; height:180px; background:radial-gradient(circle, rgba(201,167,78,.22), transparent 70%);}
+  .speed .big{font-family:"Onest",sans-serif; font-weight:800; font-size:44px; line-height:.9; flex-shrink:0;
+    background:var(--gold-grad); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;}
+  .speed .big small{font-size:20px;}
+  .speed h2{font-family:"Onest",sans-serif; font-weight:700; font-size:19px; margin:0 0 4px; color:#fff;}
+  .speed p{margin:0; font-size:14.5px; color:rgba(243,239,231,.72);}
+
+  /* ---------- SECTION LABEL ---------- */
+  .sec-label{
+    font-family:"Onest",sans-serif; font-weight:700; font-size:12.5px; letter-spacing:.2em;
+    text-transform:uppercase; color:var(--muted); margin:54px 26px 16px; display:flex; align-items:center; gap:13px;
+  }
+  .sec-label::before{content:""; width:24px; height:3px; border-radius:2px; background:var(--gold-grad);}
+
+  /* ---------- MATERIALS ---------- */
+  .mat{margin:0 26px; background:var(--card); border:1px solid var(--line); border-radius:18px; padding:22px 24px 18px;}
+  .mat .lead{font-size:14.5px; color:var(--ink-2); margin:0 0 16px;}
+  .mat .lead b{color:var(--ink);}
+  .mrow{display:flex; gap:14px; padding:11px 0; border-top:1px solid var(--line-soft); align-items:baseline;}
+  .mrow:first-of-type{border-top:none;}
+  .mrow .mname{font-family:"Onest",sans-serif; font-weight:700; font-size:14.5px; color:var(--gold-deep); width:215px; flex-shrink:0;}
+  .mrow .mdesc{font-size:14px; color:var(--ink-2); margin:0;}
+  .mat .disc{margin-top:14px; font-size:12.5px; color:var(--muted); background:var(--gold-soft); border-radius:10px; padding:10px 13px;}
+  .mat .disc b{color:var(--gold-deep);}
+
+  /* ---------- PHASE BAND ---------- */
+  .band{display:flex; align-items:baseline; gap:14px; margin:54px 26px 12px;}
+  .band .lbl{font-family:"Onest",sans-serif; font-weight:800; font-size:14px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-deep);}
+  .band .ln{flex:1; height:2px; border-radius:2px; background:linear-gradient(90deg,var(--gold),transparent);}
+
+  /* ---------- STEP ---------- */
+  .step{
+    background:var(--card); border:1px solid var(--line); border-left:5px solid var(--gold);
+    border-radius:16px; padding:22px 24px 20px; margin:0 26px 14px;
+    box-shadow:0 12px 32px -26px rgba(38,34,29,.5);
+  }
+  .step-top{display:flex; align-items:center; gap:14px; margin-bottom:4px;}
+  .step-top .num{
+    font-family:"Onest",sans-serif; font-weight:800; font-size:16px; color:#fff;
+    width:38px; height:38px; border-radius:11px; display:grid; place-items:center; flex-shrink:0; background:var(--gold-grad);
+    text-shadow:0 1px 1px rgba(0,0,0,.15);
+  }
+  .step-top h3{font-family:"Onest",sans-serif; font-weight:700; font-size:19px; margin:0; letter-spacing:-.01em; line-height:1.12;}
+  .step .intro{margin:8px 0 0; color:var(--ink-2); font-size:15.5px;}
+  .step .intro b{color:var(--ink); font-weight:700;}
+
+  .when{
+    display:inline-flex; align-items:center; gap:7px; margin:14px 0 4px;
+    background:var(--gold-soft); border:1px solid #ecdcae; color:var(--gold-deep);
+    font-size:12.5px; font-weight:800; letter-spacing:.03em; padding:7px 13px; border-radius:999px;
+  }
+
+  /* phone SAY */
+  .say{
+    margin:12px 0; background:#f3f1ec; border:1px solid var(--line); border-left:3px solid var(--gold);
+    border-radius:12px; padding:14px 16px 14px 46px; position:relative; font-size:15px; color:var(--ink-2);
+  }
+  .say::before{content:"📞"; position:absolute; left:15px; top:13px; font-size:16px;}
+  .say .role{display:block; font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--gold-deep); margin-bottom:4px;}
+  .say em{font-style:normal; font-weight:600; color:var(--ink);}
+
+  /* WhatsApp */
+  .wa{margin:12px 0; padding-left:30px;}
+  .wa .tag{display:flex; align-items:center; gap:6px; font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--wa); margin-bottom:7px;}
+  .wa .tag .logo{width:15px; height:15px;}
+  .bub{background:var(--wa-bub); border-radius:4px 16px 16px 16px; padding:13px 15px 9px; font-size:14.8px; color:#1c2b1c; max-width:560px; line-height:1.5; box-shadow:0 1px 1px rgba(0,0,0,.06);}
+  .bub .meta{display:block; text-align:right; font-size:10.5px; color:#5a7a5a; margin-top:4px;}
+  .ph{background:rgba(189,150,47,.16); color:var(--gold-deep); padding:0 4px; border-radius:4px; font-weight:700;}
+
+  /* price callout */
+  .price{
+    margin:14px 0; background:var(--ink); color:#f3efe7; border-radius:14px; padding:16px 18px;
+    display:flex; gap:14px; align-items:flex-start;
+  }
+  .price .ic{font-family:"Onest",sans-serif; font-weight:800; color:var(--gold); font-size:20px; flex-shrink:0; line-height:1;}
+  .price p{margin:0; font-size:14.5px; color:rgba(243,239,231,.85);}
+  .price b{color:#fff;}
+
+  /* ASK */
+  .ask{margin:14px 0 4px; padding:0; list-style:none;}
+  .ask .qh{font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-bottom:10px;}
+  .ask li{display:flex; gap:12px; padding:10px 0; border-top:1px solid var(--line-soft);}
+  .ask li:first-of-type{border-top:none;}
+  .ask .box{width:18px; height:18px; border-radius:5px; border:2px solid var(--gold); flex-shrink:0; margin-top:2px;}
+  .ask .q{margin:0; font-size:15px;}
+  .ask .q b{font-weight:700; color:var(--ink);}
+  .ask .q .why{display:block; font-size:13px; color:var(--muted); margin-top:1px;}
+
+  /* fork */
+  .fork{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:14px 0 4px;}
+  .fork .opt{border:1px solid var(--line); border-radius:14px; padding:16px 18px; background:#fbfaf7;}
+  .fork .opt h4{font-family:"Onest",sans-serif; font-weight:700; font-size:15px; margin:0 0 8px; color:var(--gold-deep);}
+  .fork .opt p{margin:0; font-size:14.5px; color:var(--ink-2);}
+  .fork .opt p b{color:var(--ink);}
+
+  .moveto{margin-top:14px; display:inline-flex; gap:8px; align-items:center; font-size:13.5px; font-weight:700; color:var(--ink); background:var(--paper); border-radius:10px; padding:8px 13px;}
+  .moveto .arr{font-family:"Onest",sans-serif; color:var(--gold-deep);}
+  .warnline{margin-top:12px; display:flex; gap:9px; align-items:flex-start; font-size:14px; color:var(--gold-deep); font-weight:600;}
+  .subnote{margin-top:12px; font-size:13.5px; color:var(--muted); border-left:2px solid var(--line); padding-left:12px;}
+  .subnote b{color:var(--ink-2);}
+
+  /* TIMING */
+  .timing{margin:18px 26px 0; border:1px solid var(--line); border-radius:18px; overflow:hidden; background:var(--card);}
+  .trow{display:grid; grid-template-columns:1.1fr .9fr 1.4fr; border-top:1px solid var(--line-soft);}
+  .trow:first-child{border-top:none;}
+  .trow.h{background:var(--ink); color:#f3efe7;}
+  .trow.h .cell{font-family:"Onest",sans-serif; font-weight:700; font-size:11.5px; letter-spacing:.06em; text-transform:uppercase;}
+  .cell{padding:13px 16px; font-size:14px;}
+  .cell.ev{font-weight:700; color:var(--ink);}
+  .cell.tm{color:var(--gold-deep); font-weight:700;}
+  .cell.ac{color:var(--ink-2); border-left:1px solid var(--line-soft);}
+  .trow.h .cell.ac{border-left:1px solid rgba(243,239,231,.15);}
+
+  .foot{margin:60px 26px 0; padding-top:24px; border-top:1px solid var(--line); color:var(--muted); font-size:14px;}
+  .foot b{color:var(--ink); font-weight:700;}
+
+  @media (max-width:720px){
+    .fork{grid-template-columns:1fr;}
+    .speed{flex-direction:column; align-items:flex-start; gap:12px;}
+    .mrow{flex-direction:column; gap:2px;} .mrow .mname{width:auto;}
+    .trow{grid-template-columns:1fr;}
+    .cell.ac{border-left:none; border-top:1px solid var(--line-soft);}
+    .trow.h{display:none;}
+    .cell.ev::before{content:"Событие: ";} .cell.tm::before{content:"Когда: ";} .cell.ac::before{content:"Действие: ";}
+    .cell.ev::before,.cell.tm::before,.cell.ac::before{font-size:11px; color:var(--muted); font-weight:700;}
+  }
+  @media print{
+    body{background:#fff;}
+    .step,.timing,.mat,.fork .opt,.speed,.price{break-inside:avoid;}
+    .speed,.hero{box-shadow:none;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <svg class="facets" viewBox="0 0 120 120" fill="none">
+      <path d="M60 8 L96 40 L78 56 L60 30 Z" fill="#cba74e" opacity=".55"/>
+      <path d="M60 30 L78 56 L60 84 L46 56 Z" fill="#e9cf86" opacity=".4"/>
+      <path d="M24 44 L46 56 L40 84 L18 70 Z" fill="#a8802f" opacity=".45"/>
+    </svg>
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 40 44" fill="none">
+        <path d="M20 2 L36 16 L27 25 L20 11 Z" fill="#e9cf86"/>
+        <path d="M20 11 L27 25 L20 40 L13 25 Z" fill="#cba74e"/>
+        <path d="M4 18 L13 25 L10 40 L2 33 Z" fill="#a8802f"/>
+      </svg>
+      <div>
+        <div class="wm">stone<span class="x">x</span></div>
+        <div class="tagline">Фабрика натурального камня</div>
+      </div>
+    </div>
+
+    <div class="eyebrow">Сценарий продаж · amoCRM</div>
+    <h1>От заявки до оплаты</h1>
+    <p class="sub">Что делать с первой минуты: как ответить в WhatsApp, что спросить, когда звонить и как довести клиента до сделки. Чётко — что и когда.</p>
+  </div>
+  <div class="goldrule"></div>
+
+  <div class="note-fill">Тексты ниже — готовые шаблоны. Подставь данные в скобках: <code>[Имя]</code>, <code>[материал]</code>, <code>[дата]</code>, <code>[время]</code>, <code>[сумма]</code>, адрес шоурума — и пользуйся. Цена в шаблонах не называется до замера (см. блок про цену).</div>
+
+  <!-- SPEED -->
+  <div class="speed">
+    <div class="big">15<small> мин</small></div>
+    <div>
+      <h2>Правило скорости</h2>
+      <p>Заявка падает в WhatsApp — отвечаешь в течение 15 минут. Клиент пишет с рекламы и тут же — конкурентам. Кто ответил первым, тот и ведёт сделку.</p>
+    </div>
+  </div>
+
+  <!-- MATERIALS -->
+  <div class="sec-label">Как говорить о материалах</div>
+  <div class="mat">
+    <p class="lead">Коротко — что предлагать под задачу, чтобы звучать уверенно уже в первом сообщении. <b>Финальный выбор — всегда на образцах в шоуруме.</b></p>
+    <div class="mrow"><div class="mname">Натуральный мрамор</div><p class="mdesc">Благородный рисунок, статусный вид. Облицовка, лобби, лестницы, подоконники, акцентные столешницы. Каждый слэб уникален.</p></div>
+    <div class="mrow"><div class="mname">Гранит</div><p class="mdesc">Очень твёрдый и износостойкий. Рабочие кухонные столешницы, полы, ступени с высокой нагрузкой.</p></div>
+    <div class="mrow"><div class="mname">Кварцит</div><p class="mdesc">Твёрдость гранита + вид мрамора. Премиальные столешницы, которые меньше боятся кислот, чем мрамор.</p></div>
+    <div class="mrow"><div class="mname">Оникс</div><p class="mdesc">Полупрозрачный, эффектен с подсветкой. Барные стойки, стеновые панели, световые акценты.</p></div>
+    <div class="mrow"><div class="mname">Травертин</div><p class="mdesc">Тёплая природная фактура. Стены, ванные, зоны в средиземноморском и природном стиле.</p></div>
+    <div class="mrow"><div class="mname">Кварцевый агломерат</div><p class="mdesc">Однородный рисунок, практичность, минимум ухода. Практичные столешницы и большие площади.</p></div>
+    <div class="mrow"><div class="mname">Гибкие панели (формат Marmarill Decor)</div><p class="mdesc">Лёгкие, быстрый монтаж. Декор стен и зоны, где натуральный камень избыточен или тяжёл.</p></div>
+    <div class="mrow"><div class="mname">Мраморная мозаика</div><p class="mdesc">Акценты: фартуки, санузлы, ниши, полы. Дополняет основной материал.</p></div>
+    <p class="disc"><b>Ассортимент — сотни позиций.</b> Это ориентир для разговора, а не жёсткие рамки. Точный материал подбираем под задачу, бюджет и вживую на образцах — это ещё один повод позвать клиента в шоурум.</p>
+  </div>
+
+  <!-- ========== ФАЗА 1 ========== -->
+  <div class="band"><span class="lbl">Фаза 1 — Контакт</span><span class="ln"></span></div>
+
+  <div class="step">
+    <div class="step-top"><span class="num">1</span><h3>Ответь в WhatsApp за 15 минут</h3></div>
+    <p class="intro">Заявка пришла в переписку (таргет, рилсы, директ — всё падает в amoCRM как «Новая заявка»). <b>Отвечаешь быстро</b>, знакомишься и начинаешь выяснять задачу. Не пересылаешь прайс — ведёшь диалог.</p>
+    <div class="when">⏱ 0–15 минут после заявки</div>
+    <div class="wa">
+      <div class="tag"><svg class="logo" viewBox="0 0 24 24" fill="#1f7a48"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20zm4.4-5.7c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3a3 3 0 0 0-1 2.3c0 1.3 1 2.6 1.1 2.8.1.2 1.9 3 4.7 4.1 1.7.7 2.3.8 3.1.7.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1-.1-.1-.2-.2-.4-.3z"/></svg> WhatsApp — первый ответ</div>
+      <div class="bub">Здравствуйте, <span class="ph">[Имя]</span>! 👋 Это <span class="ph">[Имя]</span>, фабрика натурального камня Stonex. Спасибо за обращение! Подберём для вас идеальный камень. Подскажите для начала: что планируете — столешницу, облицовку стен, пол, лестницу? И для какого помещения?<span class="meta">✓✓</span></div>
+    </div>
+    <div class="subnote"><b>Перешёл на звонок и клиент не берёт?</b> Поставь задачу перезвонить через 2 часа и переноси сделку в этап «Перезвон». Сделка без задачи = забытый клиент.</div>
+  </div>
+
+  <div class="step">
+    <div class="step-top"><span class="num">2</span><h3>Узнай главное (квалификация)</h3></div>
+    <p class="intro">Не «впариваешь», а выясняешь задачу. Эти ответы решают, <b>какой материал предложить</b> и <b>куда вести клиента</b>.</p>
+    <ul class="ask">
+      <li class="qh">Что выяснить в переписке или на звонке</li>
+      <li><span class="box"></span><p class="q"><b>Что планируете?</b><span class="why">Столешница, облицовка, пол, лестница, подоконник, панели, мозаика.</span></p></li>
+      <li><span class="box"></span><p class="q"><b>Для какого помещения и какой стиль?</b><span class="why">Кухня, ванная, гостиная, лестница, фасад — подскажет материал.</span></p></li>
+      <li><span class="box"></span><p class="q"><b>Какой примерно объём / площадь?</b><span class="why">Чтобы понять масштаб. Из региона — сразу проси размеры и фото.</span></p></li>
+      <li><span class="box"></span><p class="q"><b>Когда нужно?</b><span class="why">Срочный клиент — в работу первым.</span></p></li>
+      <li><span class="box"></span><p class="q"><b>Город — Алматы или регион?</b><span class="why">Главная развилка (шаг 3).</span></p></li>
+      <li><span class="box"></span><p class="q"><b>Есть ли дизайнер / проект?</b><span class="why">Если ведёт дизайнер — общаешься на языке спецификаций и образцов.</span></p></li>
+    </ul>
+    <div class="price">
+      <span class="ic">₸</span>
+      <p><b>Про цену.</b> Финальную сумму до замера не называем. Можно сориентировать ценой на материал или форматом <b>«от … за м²»</b>. Точный расчёт — только после замера и КП, когда понятны объём и обработка.</p>
+    </div>
+    <div class="wa">
+      <div class="tag"><svg class="logo" viewBox="0 0 24 24" fill="#1f7a48"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20zm4.4-5.7c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3a3 3 0 0 0-1 2.3c0 1.3 1 2.6 1.1 2.8.1.2 1.9 3 4.7 4.1 1.7.7 2.3.8 3.1.7.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1-.1-.1-.2-.2-.4-.3z"/></svg> WhatsApp — ответ на «сколько стоит?»</div>
+      <div class="bub">Стоимость зависит от материала, объёма и обработки — точную сумму посчитаем после замера. Чтобы сориентировать: <span class="ph">[материал]</span> — от <span class="ph">[сумма]</span> ₸ за м². Камень лучше один раз увидеть вживую: рисунок и цвет по фото не передать. Приезжайте в наш шоурум, подберём под бюджет — вам удобнее <span class="ph">[день]</span> или <span class="ph">[день]</span>?<span class="meta">✓✓</span></div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-top"><span class="num">3</span><h3>Развилка: куда вести клиента</h3></div>
+    <div class="fork">
+      <div class="opt"><h4>📍 Алматы</h4><p>Цель — <b>записать в шоурум</b> на конкретную дату и время. Дальше шаг 4.</p></div>
+      <div class="opt"><h4>🚚 Другой город</h4><p>Цель — <b>взять размеры и фото</b>, подобрать материал, подготовить и отправить КП. Дальше — фаза «Сделка».</p></div>
+    </div>
+  </div>
+
+  <!-- ========== ФАЗА 2 ========== -->
+  <div class="band"><span class="lbl">Фаза 2 — Шоурум</span><span class="ln"></span></div>
+
+  <div class="step">
+    <div class="step-top"><span class="num">4</span><h3>Запиши в шоурум — на конкретное время</h3></div>
+    <p class="intro">Не «приезжайте как-нибудь», а <b>выбор из двух вариантов</b> — так проще получить согласие на конкретные дату и время.</p>
+    <div class="say">
+      <span class="role">Говоришь / пишешь</span>
+      <em>«Камень нужно один раз увидеть вживую — рисунок, цвет, фактуру по фото не передать. Приезжайте к нам в шоурум, подберём материал и рассчитаем под задачу. Вам удобнее [день] или [день], в первой половине дня или после обеда?»</em>
+    </div>
+    <div class="moveto"><span class="arr">→</span> Договорились — переноси сделку в этап «Записался в шоурум» в amoCRM.</div>
+  </div>
+
+  <div class="step">
+    <div class="step-top"><span class="num">5</span><h3>Подтверди визит — 2 раза</h3></div>
+    <p class="intro">Запись без подтверждения = половина не приходит. <b>Подтверждаем дважды.</b></p>
+    <div class="when">🌙 Подтверждение №1 — вечером накануне</div>
+    <div class="wa">
+      <div class="tag"><svg class="logo" viewBox="0 0 24 24" fill="#1f7a48"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20zm4.4-5.7c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3a3 3 0 0 0-1 2.3c0 1.3 1 2.6 1.1 2.8.1.2 1.9 3 4.7 4.1 1.7.7 2.3.8 3.1.7.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1-.1-.1-.2-.2-.4-.3z"/></svg> WhatsApp</div>
+      <div class="bub"><span class="ph">[Имя]</span>, добрый вечер! Напоминаю про вашу запись в шоурум Stonex завтра, <span class="ph">[дата]</span>, в <span class="ph">[время]</span>. Адрес: <span class="ph">[адрес]</span>. Подготовим образцы под вашу задачу. Всё в силе, ждём вас? 😊<span class="meta">✓✓</span></div>
+    </div>
+    <div class="when">☀️ Подтверждение №2 — утром в день визита</div>
+    <div class="wa">
+      <div class="tag"><svg class="logo" viewBox="0 0 24 24" fill="#1f7a48"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20zm4.4-5.7c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3a3 3 0 0 0-1 2.3c0 1.3 1 2.6 1.1 2.8.1.2 1.9 3 4.7 4.1 1.7.7 2.3.8 3.1.7.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1-.1-.1-.2-.2-.4-.3z"/></svg> WhatsApp</div>
+      <div class="bub"><span class="ph">[Имя]</span>, доброе утро! Ждём вас сегодня в <span class="ph">[время]</span>, шоурум Stonex, <span class="ph">[адрес]</span>. Если планы поменялись — подскажите, перенесём на удобное время.<span class="meta">✓✓</span></div>
+    </div>
+    <div class="moveto"><span class="arr">→</span> Не успевает — перезаписываешь и переносишь в этап «Перезапись» (там та же задача: подтвердить, что точно придёт).</div>
+  </div>
+
+  <div class="step">
+    <div class="step-top"><span class="num">6</span><h3>Клиент пришёл — встреча и продажа замера</h3></div>
+    <p class="intro">Показываешь слэбы вживую, подбираешь камень под задачу и бюджет, напоминаешь, о чём говорили в переписке. Дальше — <b>продаёшь замер</b> (если нужен) или сразу материал.</p>
+    <div class="say">
+      <span class="role">Продаёшь замер (10 000 ₸)</span>
+      <em>«Чтобы посчитать точно, до тенге, и чтобы при монтаже камень идеально лёг — нужен замер на объекте. Это [10 000 ₸]. Когда вам удобно, чтобы приехал замерщик — [день] или [день]?»</em>
+    </div>
+    <div class="moveto"><span class="arr">→</span> Согласился и выбрали дату — переноси в этап «Замер назначен».</div>
+  </div>
+
+  <!-- ========== ФАЗА 3 ========== -->
+  <div class="band"><span class="lbl">Фаза 3 — Замер</span><span class="ln"></span></div>
+
+  <div class="step">
+    <div class="step-top"><span class="num">7</span><h3>Напомни о замере — 2 раза</h3></div>
+    <p class="intro">Тот же принцип, что и с визитом: за день до и в день замера.</p>
+    <div class="when">🌙 Напоминание №1 — за день до</div>
+    <div class="wa">
+      <div class="tag"><svg class="logo" viewBox="0 0 24 24" fill="#1f7a48"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20zm4.4-5.7c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3a3 3 0 0 0-1 2.3c0 1.3 1 2.6 1.1 2.8.1.2 1.9 3 4.7 4.1 1.7.7 2.3.8 3.1.7.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1-.1-.1-.2-.2-.4-.3z"/></svg> WhatsApp</div>
+      <div class="bub"><span class="ph">[Имя]</span>, добрый день! Напоминаю: завтра, <span class="ph">[дата]</span>, к вам приедет наш замерщик в <span class="ph">[время]</span>. Будете на месте? Если что-то меняется — напишите, согласуем другое время.<span class="meta">✓✓</span></div>
+    </div>
+    <div class="when">☀️ Напоминание №2 — утром в день замера</div>
+    <div class="wa">
+      <div class="tag"><svg class="logo" viewBox="0 0 24 24" fill="#1f7a48"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20zm4.4-5.7c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3a3 3 0 0 0-1 2.3c0 1.3 1 2.6 1.1 2.8.1.2 1.9 3 4.7 4.1 1.7.7 2.3.8 3.1.7.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1-.1-.1-.2-.2-.4-.3z"/></svg> WhatsApp</div>
+      <div class="bub"><span class="ph">[Имя]</span>, доброе утро! Сегодня в <span class="ph">[время]</span> подъедет замерщик. Всё в силе?<span class="meta">✓✓</span></div>
+    </div>
+    <div class="moveto"><span class="arr">→</span> Не получается — переноси в «Перезапись замер». Замерили — в «Замер проведён».</div>
+  </div>
+
+  <div class="step">
+    <div class="step-top"><span class="num">8</span><h3>Замер сделан — считаешь и отправляешь КП</h3></div>
+    <p class="intro">После замера действуешь быстро: <b>забираешь цифры у замерщика → считаешь → готовишь КП → отправляешь.</b> (Для клиента из региона — то же самое, только размеры и фото он прислал сам.)</p>
+    <div class="when">⏱ в день замера или на следующий — не тяни</div>
+  </div>
+
+  <!-- ========== ФАЗА 4 ========== -->
+  <div class="band"><span class="lbl">Фаза 4 — Сделка</span><span class="ln"></span></div>
+
+  <div class="step">
+    <div class="step-top"><span class="num">9</span><h3>Отправляешь КП — и сразу звонишь</h3></div>
+    <p class="intro">Здесь впервые звучит точная цена. Отправил расчёт — <b>не жди молча</b>: сообщи в WhatsApp и в тот же день позвони, всё ли понятно. Сделка — в этап «КП отправлено».</p>
+    <div class="wa">
+      <div class="tag"><svg class="logo" viewBox="0 0 24 24" fill="#1f7a48"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20zm4.4-5.7c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3a3 3 0 0 0-1 2.3c0 1.3 1 2.6 1.1 2.8.1.2 1.9 3 4.7 4.1 1.7.7 2.3.8 3.1.7.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1-.1-.1-.2-.2-.4-.3z"/></svg> WhatsApp</div>
+      <div class="bub"><span class="ph">[Имя]</span>, как договаривались, отправляю расчёт по <span class="ph">[материал]</span> для вашего <span class="ph">[объекта]</span>. Внутри — стоимость с учётом материала, обработки, доставки и монтажа. Посмотрите, и я наберу — отвечу на вопросы и подскажу, если нужно подобрать вариант под бюджет. Вам удобнее сегодня или завтра?<span class="meta">✓✓</span></div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-top"><span class="num">10</span><h3>Касания — пока клиент думает</h3></div>
+    <p class="intro">Клиент ушёл подумать — ты <b>касаешься его регулярно</b>. Касание = звонок или сообщение, где ты либо закрываешь на продажу, либо договариваешься, <b>когда выйдешь на связь снова</b>. Каждый раз — новая задача с датой.</p>
+    <div class="when">🔁 +1–2 дня, потом +3–4 дня, дальше раз в несколько дней</div>
+    <div class="say">
+      <span class="role">Говоришь / пишешь (касание)</span>
+      <em>«[Имя], добрый день! Получилось посмотреть расчёт? Подскажу по любым вопросам — что-то осталось непонятным или, может, смущает цена? Можем подобрать другой материал под ваш бюджет.»</em>
+    </div>
+    <div class="warnline"><span>⚠</span> Главная ошибка — отправить КП и «ждать, когда сам напишет». Не напишет.</div>
+  </div>
+
+  <div class="step">
+    <div class="step-top"><span class="num">11</span><h3>Счёт — и дожим до оплаты</h3></div>
+    <p class="intro">Клиент сказал «беру, выставляйте счёт» — отправляешь, сделка идёт в «Счёт отправлен». Цель — <b>чтобы оплатил</b>. Завис — напоминаешь.</p>
+    <div class="wa">
+      <div class="tag"><svg class="logo" viewBox="0 0 24 24" fill="#1f7a48"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20zm4.4-5.7c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3a3 3 0 0 0-1 2.3c0 1.3 1 2.6 1.1 2.8.1.2 1.9 3 4.7 4.1 1.7.7 2.3.8 3.1.7.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1-.1-.1-.2-.2-.4-.3z"/></svg> WhatsApp — счёт</div>
+      <div class="bub"><span class="ph">[Имя]</span>, отправляю счёт на <span class="ph">[сумма]</span> ₸. После оплаты запускаем в работу и согласуем сроки. Будут вопросы по оплате — я на связи.<span class="meta">✓✓</span></div>
+    </div>
+    <div class="when">⏱ не оплатил за 1–2 дня — напоминаешь</div>
+    <div class="wa">
+      <div class="tag"><svg class="logo" viewBox="0 0 24 24" fill="#1f7a48"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20zm4.4-5.7c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3a3 3 0 0 0-1 2.3c0 1.3 1 2.6 1.1 2.8.1.2 1.9 3 4.7 4.1 1.7.7 2.3.8 3.1.7.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1-.1-.1-.2-.2-.4-.3z"/></svg> WhatsApp — напоминание</div>
+      <div class="bub"><span class="ph">[Имя]</span>, добрый день! Проверил — оплата по счёту пока не прошла. Всё в порядке? Если нужна помощь с оплатой или удобнее другой способ — подскажите, решим. Камень под вас уже резервируем.<span class="meta">✓✓</span></div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-top"><span class="num">12</span><h3>Оплачено — запуск и сроки</h3></div>
+    <p class="intro">Клиент оплатил — сделка в «Счёт оплачен». Согласовываешь <b>сроки производства и монтажа</b> и сообщаешь руководителю — он скажет, что дальше.</p>
+  </div>
+
+  <!-- TIMING -->
+  <div class="band" style="margin-top:64px"><span class="lbl">Шпаргалка — когда что делать</span><span class="ln"></span></div>
+  <div class="timing">
+    <div class="trow h"><div class="cell">Событие</div><div class="cell">Когда</div><div class="cell ac">Что делаешь</div></div>
+    <div class="trow"><div class="cell ev">Заявка в WhatsApp</div><div class="cell tm">0–15 минут</div><div class="cell ac">Отвечаешь, начинаешь квалификацию</div></div>
+    <div class="trow"><div class="cell ev">Перешёл на звонок, не берёт</div><div class="cell tm">сразу</div><div class="cell ac">Задача перезвонить через 2 часа → этап «Перезвон»</div></div>
+    <div class="trow"><div class="cell ev">Так и не дозвонился</div><div class="cell tm">2–3 дня</div><div class="cell ac">3–5 попыток в разное время суток, потом реже — но не бросаешь</div></div>
+    <div class="trow"><div class="cell ev">Записан в шоурум</div><div class="cell tm">вечер накануне</div><div class="cell ac">Подтверждение №1</div></div>
+    <div class="trow"><div class="cell ev">Записан в шоурум</div><div class="cell tm">утро в день визита</div><div class="cell ac">Подтверждение №2</div></div>
+    <div class="trow"><div class="cell ev">Назначен замер</div><div class="cell tm">за день до</div><div class="cell ac">Напоминание №1</div></div>
+    <div class="trow"><div class="cell ev">Назначен замер</div><div class="cell tm">утро в день замера</div><div class="cell ac">Напоминание №2</div></div>
+    <div class="trow"><div class="cell ev">Замер проведён</div><div class="cell tm">в тот же / след. день</div><div class="cell ac">Забрать цифры, посчитать, отправить КП</div></div>
+    <div class="trow"><div class="cell ev">КП отправлено</div><div class="cell tm">в тот же день</div><div class="cell ac">Позвонить: получил? вопросы?</div></div>
+    <div class="trow"><div class="cell ev">КП без ответа</div><div class="cell tm">+1–2 дня, затем +3–4</div><div class="cell ac">Касание; дальше раз в несколько дней, каждый раз новая задача</div></div>
+    <div class="trow"><div class="cell ev">Счёт выставлен</div><div class="cell tm">в тот же день</div><div class="cell ac">Подтвердить, что получил</div></div>
+    <div class="trow"><div class="cell ev">Счёт не оплачен</div><div class="cell tm">+1–2 дня</div><div class="cell ac">Напоминание / дожим</div></div>
+    <div class="trow"><div class="cell ev">Счёт оплачен</div><div class="cell tm">сразу</div><div class="cell ac">Согласовать сроки + сообщить руководителю</div></div>
+  </div>
+
+  <div class="foot"><b>Принцип на каждый шаг:</b> после любого действия у сделки в amoCRM есть следующая задача с датой. Нет следующего шага — клиент потерян.</div>
+
+</div>
+</body>
+</html>
